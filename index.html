@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special For Maria Marlina ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --pink-utama: #ff4d6d;
+            --pink-muda: #ffb3c1;
+            --bg: #fff0f3;
+            --text: #590d22;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text);
+        }
+
+        /* Container HP */
+        .container {
+            width: 100%;
+            max-width: 420px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        /* Widget Spotify */
+        .spotify-widget {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1000;
+            width: 90%;
+            opacity: 0.9;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        /* SLIDE STYLE */
+        .slide {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: rgba(255,255,255,0.7);
+            backdrop-filter: blur(5px);
+            transition: all 0.8s ease-in-out;
+            opacity: 0;
+            transform: translateY(100vh);
+        }
+
+        .slide.active { opacity: 1; transform: translateY(0); z-index: 10; }
+        .slide.exit { opacity: 0; transform: translateY(-100vh); z-index: 5; }
+
+        /* KONTEN DALAM SLIDE */
+        .content {
+            background: rgba(255,255,255,0.9);
+            padding: 25px;
+            border-radius: 20px;
+            width: 100%;
+            box-shadow: 0 10px 25px rgba(255, 77, 109, 0.2);
+            max-height: 80vh;
+            overflow-y: auto;
+            border: 2px solid white;
+        }
+
+        h1 {
+            font-family: 'Sacramento', cursive;
+            font-size: 2.5rem;
+            color: var(--pink-utama);
+            margin-bottom: 10px;
+        }
+
+        h2 { font-size: 1.2rem; color: var(--pink-utama); margin-bottom: 15px; }
+
+        p { font-size: 0.95rem; line-height: 1.6; margin-bottom: 15px; color: #555; }
+
+        .btn {
+            background: var(--pink-utama);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.4);
+        }
+        .btn:hover { transform: scale(1.05); background: #e01e37; }
+
+        input {
+            padding: 12px;
+            border-radius: 10px;
+            border: 2px solid var(--pink-muda);
+            width: 80%;
+            text-align: center;
+            margin-bottom: 10px;
+            font-family: 'Poppins', sans-serif;
+            outline: none;
+        }
+
+        /* GAMBAR */
+        .photo-frame {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* SLIDESHOW (SLIDE 2) */
+        .slideshow-container { position: relative; width: 100%; height: 250px; }
+        .mySlides { display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 15px; }
+        .fade { animation-name: fade; animation-duration: 1.5s; }
+        @keyframes fade { from {opacity: .4} to {opacity: 1} }
+
+        /* PROGRESS BAR (SLIDE 6) */
+        .progress-container { width: 100%; background: #eee; height: 20px; border-radius: 10px; margin: 15px 0; overflow: hidden; }
+        .progress-bar { height: 100%; width: 0%; background: var(--pink-utama); transition: 0.2s; }
+
+        /* GIFT BOX (SLIDE 7) */
+        .gift-box { font-size: 80px; cursor: pointer; animation: bounce 2s infinite; }
+        @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-20px);} 60% {transform: translateY(-10px);} }
+        
+        /* BACKGROUND HEARTS */
+        .bg-hearts { position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; pointer-events: none; z-index: 1; }
+        .heart { position: absolute; bottom: -50px; font-size: 20px; animation: float 6s linear infinite; opacity: 0.7; }
+        @keyframes float { 0% { transform: translateY(0) rotate(0deg); opacity: 1; } 100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; } }
+
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <div class="container">
+        
+        <div class="spotify-widget">
+            <iframe style="border-radius:12px" src="https://open.spotify.com/embed/track/17S4ZKcp1E7Y76rT4TjXq8?utm_source=generator&theme=0" width="100%" height="80" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+        </div>
+
+        <div class="slide active" id="slide1">
+            <div class="content" style="margin-top: 80px;">
+                <h1>Happy Valentine’s Day</h1>
+                <h2 style="font-family: 'Sacramento', cursive; font-size: 2rem;">Maria Marlina 💗</h2>
+                <img src="foto_sampul.jpg" class="photo-frame" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+Sampul'">
+                <p>Hai cantik! Ada sesuatu spesial buat kamu hari ini. Yuk mulai petualangannya!</p>
+                <button class="btn" onclick="startSlideshow()">Mulai ❤️</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide2">
+            <div class="content">
+                <h2>Our Journey...</h2>
+                <div class="slideshow-container">
+                    <img class="mySlides fade" src="foto1.jpg" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+1'">
+                    <img class="mySlides fade" src="foto2.jpg" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+2'">
+                    <img class="mySlides fade" src="foto3.jpg" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+3'">
+                    <img class="mySlides fade" src="foto4.jpg" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+4'">
+                </div>
+                <div id="text-slide2" style="margin-top: 20px; display: none;">
+                    <p style="font-weight: bold; color: var(--pink-utama);">Semoga kita bahagia terus yaa sayanggg, aku sayang banget sama kamu ❤️</p>
+                    <button class="btn" onclick="nextSlide(3)">Lanjut Main Game 🎮</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide3">
+            <div class="content">
+                <h2>Level 1: Ingatan Cinta</h2>
+                <p>Kapan tanggal resmi kita jadian? 🤔</p>
+                <input type="text" id="ansDate" placeholder="DD-MM-YYYY">
+                <p id="msgDate" style="color: red; font-size: 0.8rem;"></p>
+                <button class="btn" onclick="checkDate()">Cek Jawaban</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide4">
+            <div class="content">
+                <h2>Level 2: Pengetahuan</h2>
+                <p>Jika Piala Dunia dimulai, tim manakah yang didukung pacar kamu? ⚽️</p>
+                <input type="text" id="ansBall" placeholder="Jawab nama negaranya...">
+                <p id="msgBall" style="color: red; font-size: 0.8rem;"></p>
+                <button class="btn" onclick="checkBall()">Jawab</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide5">
+            <div class="content">
+                <h2>Level 3: Kejujuran</h2>
+                <p>Seberapa sayang kamu sama aku?</p>
+                <div style="height: 120px; position: relative; margin-top: 20px;">
+                    <button class="btn" onclick="nextSlide(6)" style="position: absolute; left: 10px;">Sayang Banget ❤️</button>
+                    <button class="btn" id="btnKabur" style="background: #ccc; color:#333; position: absolute; right: 10px;" onmouseover="kabur()" ontouchstart="kabur()">Sayang Aja</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide6">
+            <div class="content">
+                <h2>Level 4: Usaha Cinta</h2>
+                <p>Klik tombol LOVE sampai penuh 100%!</p>
+                <div class="progress-container">
+                    <div class="progress-bar" id="loveBar"></div>
+                </div>
+                <h3 id="loveText">0%</h3>
+                <button class="btn" onclick="spamLove()">💖 KLIK AKU! 💖</button>
+            </div>
+        </div>
+
+        <div class="slide" id="slide7">
+            <div class="content">
+                <h2>Reward Buat Kamu 🎁</h2>
+                <p>Selamat! Kamu berhasil lewatin semua tantangan.</p>
+                <p>Klik kotaknya buat buka hadiahnya!</p>
+                
+                <div id="kado-wrapper">
+                    <div class="gift-box" onclick="bukaKado()">🎁</div>
+                </div>
+
+                <div id="isi-kado" style="display: none;">
+                    <span style="font-size: 70px;">💐</span>
+                    <p style="margin-top: 10px; font-weight: bold;">Bunga virtual buat orang tercantik di dunia hari ini.</p>
+                    <p style="font-size: 0.8rem; font-style: italic;">(Yang aslinya nanti nyusul yakk ehehehehe 😜)</p>
+                    <button class="btn" onclick="nextSlide(8)">Baca Surat Terakhir 💌</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" id="slide8">
+            <div class="content">
+                <h1 style="font-size: 2rem;">Dear Maria...</h1>
+                <img src="foto_ending.jpg" class="photo-frame" onerror="this.src='https://via.placeholder.com/300x250?text=Foto+Kita'">
+                
+                <div style="text-align: left; max-height: 200px; overflow-y: auto; font-size: 0.9rem; padding: 10px; background: #fff0f3; border-radius: 10px;">
+                    <p>Selamat valentine sayangg...</p>
+                    <p>Aku gatau harus mengeluarkan kata kata seperti apa tapi aku cuma mau bilang makasi uda mau sama aku dan temenin aku sampe saat ini.</p>
+                    <p>Aku harap hubungan kita bisa melangkah ke jalan yang lebih jauh lagi walaupun kita sering banyak berantemnya.</p>
+                    <p>Mudah mudahan kita bisa selesaiin itu dengan kepala yang dingin dan tidak dengan ego yang tinggi.</p>
+                    <p>Semoga kita sampai jadi debu yaaa sayangg, akuu sayangg bangett sama kamuu 💗💗</p>
+                </div>
+                
+                <button class="btn" onclick="kirimWA()">Peluk Aku via WA 🤗</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // ======================================
+        // CONFIGURATION
+        // ======================================
+        const TANGGAL_JADIAN = "21-01-2025"; 
+        const TIM_BOLA = "brazil"; 
+        const NOMOR_WA = "62895616084478"; // Ganti No WA Lu (Format 628xxx)
+        // ======================================
+
+        function nextSlide(n) {
+            const current = document.querySelector('.slide.active');
+            current.classList.remove('active');
+            current.classList.add('exit');
+
+            const next = document.getElementById('slide'+n);
+            next.classList.remove('exit');
+            next.classList.add('active');
+        }
+
+        // Logic Slide 2 (Slideshow)
+        let slideIndex = 0;
+        function startSlideshow() {
+            nextSlide(2);
+            showPhotos();
+        }
+
+        function showPhotos() {
+            let i;
+            let slides = document.getElementsByClassName("mySlides");
+            
+            // Hide all photos initially
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";  
+            }
+            
+            slideIndex++;
+            if (slideIndex <= slides.length) {
+                slides[slideIndex-1].style.display = "block";
+                setTimeout(showPhotos, 2500); // Ganti foto tiap 2.5 detik
+            } else {
+                // Setelah foto habis, munculin teks
+                for (i = 0; i < slides.length; i++) { slides[i].style.display = "none"; }
+                // Tampilkan foto terakhir biar ga kosong (opsional) atau biarkan teks saja
+                slides[slides.length-1].style.display = "block"; 
+                document.getElementById('text-slide2').style.display = 'block';
+            }
+        }
+
+        // Game 1: Tanggal
+        function checkDate() {
+            const val = document.getElementById('ansDate').value;
+            if(val === TANGGAL_JADIAN) {
+                nextSlide(4);
+            } else {
+                document.getElementById('msgDate').innerText = "Salah sayang, formatnya DD-MM-YYYY (Contoh: 21-01-2025)";
+            }
+        }
+
+        // Game 2: Bola
+        function checkBall() {
+            const val = document.getElementById('ansBall').value.toLowerCase();
+            if(val.includes(TIM_BOLA)) {
+                nextSlide(5);
+            } else {
+                document.getElementById('msgBall').innerText = "Salah! Clue: Negara di Amerika Latin, kuning hijau 🇧🇷";
+            }
+        }
+
+        // Game 3: Kabur
+        function kabur() {
+            const btn = document.getElementById('btnKabur');
+            const x = Math.random() * 150 - 75;
+            const y = Math.random() * 150 - 75;
+            btn.style.transform = `translate(${x}px, ${y}px)`;
+        }
+
+        // Game 4: Love Meter
+        let loveCount = 0;
+        function spamLove() {
+            if(loveCount < 100) {
+                loveCount += 10;
+                document.getElementById('loveBar').style.width = loveCount + "%";
+                document.getElementById('loveText').innerText = loveCount + "%";
+            } else {
+                nextSlide(7);
+            }
+        }
+
+        // Hadiah
+        function bukaKado() {
+            document.getElementById('kado-wrapper').style.display = 'none';
+            document.getElementById('isi-kado').style.display = 'block';
+            
+            // Confetti
+            for(let i=0; i<50; i++) {
+                const conf = document.createElement('div');
+                conf.style.position = 'fixed';
+                conf.style.width = '10px'; conf.style.height = '10px';
+                conf.style.background = ['#f00','#0f0','#00f','#ff0'][Math.floor(Math.random()*4)];
+                conf.style.left = Math.random()*100+'vw';
+                conf.style.top = '-10px';
+                conf.style.animation = `float ${Math.random()*2+1}s linear`;
+                document.body.appendChild(conf);
+            }
+        }
+
+        // WA Redirect
+        function kirimWA() {
+            const pesan = "Hai sayang! Makasih ya buat surprisenya, aku suka banget! I Love You More! ❤️";
+            window.location.href = `https://wa.me/${6281311045751}?text=${encodeURIComponent(pesan)}`;
+        }
+
+        // Background Hearts
+        setInterval(() => {
+            const h = document.createElement('div');
+            h.innerText = "❤️";
+            h.classList.add('heart');
+            h.style.left = Math.random()*100+'vw';
+            h.style.animationDuration = Math.random()*3+2+'s';
+            document.getElementById('bg-hearts').appendChild(h);
+            setTimeout(()=>h.remove(), 5000);
+        }, 400);
+
+    </script>
+</body>
+</html>
